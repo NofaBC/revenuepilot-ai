@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RevenuePilot AI™ – Smart Revenue Distribution & Cash Foresight</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="RevenuePilot AI™ helps small businesses understand receivables, forecast cash, and smartly distribute incoming revenue toward essentials, reserves, and growth."
+  />
+  <style>
+    :root {
+      --bg-overlay: rgba(6, 10, 35, 0.82);
+      --card-bg: rgba(17, 24, 39, 0.9);
+      --card-border: rgba(255, 255, 255, 0.06);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-strong: #f97316;
+      --danger: #f97373;
+      --safe: #4ade80;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --input-bg: rgba(15, 23, 42, 0.95);
+      --input-border: rgba(148, 163, 184, 0.5);
+      --pill-bg: rgba(15, 23, 42, 0.8);
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.65), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.75), transparent 50%),
+        url("https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=1600") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .overlay {
+      min-height: 100vh;
+      background: var(--bg-overlay);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .app-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: conic-gradient(
+        from 210deg,
+        #22c55e,
+        #38bdf8,
+        #a855f7,
+        #f97316,
+        #22c55e
+      );
+      padding: 2px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-icon-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 20%, #0f172a, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: #e5f6ff;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .brand-text h1 span.pilot-badge {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.9);
+      color: #ccfbf1;
+      border: 1px solid rgba(45, 212, 191, 0.7);
+    }
+
+    .brand-text p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(17, 24, 39, 0.9);
+      border-radius: 999px;
+      padding: 6px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .hero-pill span.dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #bbf7d0, #22c55e);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.8);
+    }
+
+    .hero-pill strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 1024px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 16px;
+      backdrop-filter: blur(14px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title-pill {
+      font-size: 0.7rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .badge-chip {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 700px) {
+      .grid-two {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease,
+        background-color 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #6b7280;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+
+    .pill.highlight {
+      border-color: rgba(248, 250, 252, 0.8);
+      color: #e5e7eb;
+    }
+
+    .section-divider {
+      margin: 10px 0;
+      height: 1px;
+      border: none;
+      background: linear-gradient(
+        to right,
+        rgba(148, 163, 184, 0),
+        rgba(148, 163, 184, 0.6),
+        rgba(148, 163, 184, 0)
+      );
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 6px 6px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.95);
+    }
+
+    th {
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .row-input {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 8px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .row-input input,
+    .row-input select {
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 4px 6px;
+      font-size: 0.76rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: none;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+      background: linear-gradient(135deg, #22c55e, #38bdf8);
+      color: #0b1220;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.45);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 35px rgba(34, 197, 94, 0.54);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-xs {
+      padding: 4px 9px;
+      font-size: 0.72rem;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #f97373, #fb923c);
+      color: #111827;
+      box-shadow: 0 10px 28px rgba(248, 113, 113, 0.45);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 700px) {
+      .stats-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .stat-card {
+      border-radius: 14px;
+      padding: 8px 10px;
+      background: radial-gradient(
+        circle at 0% 0%,
+        rgba(56, 189, 248, 0.2),
+        transparent 60%
+      );
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      margin-top: 3px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      margin-top: 5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+    }
+
+    .status-safe {
+      background: radial-gradient(circle at 30% 30%, #bbf7d0, #22c55e);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+    }
+
+    .status-risk {
+      background: radial-gradient(circle at 30% 30%, #fed7d7, #f97373);
+      box-shadow: 0 0 8px rgba(248, 113, 113, 0.7);
+    }
+
+    .status-thin {
+      background: radial-gradient(circle at 30% 30%, #fef9c3, #facc15);
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.7);
+    }
+
+    .summary-text {
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: #e5e7eb;
+      margin-top: 6px;
+    }
+
+    .summary-text span.em {
+      color: #fef9c3;
+      font-weight: 600;
+    }
+
+    .actions-list {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .actions-list li + li {
+      margin-top: 3px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+    }
+
+    .chip.good {
+      border-color: rgba(74, 222, 128, 0.7);
+      color: #bbf7d0;
+    }
+
+    .chip.bad {
+      border-color: rgba(248, 113, 113, 0.7);
+      color: #fecaca;
+    }
+
+    .allocation-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .allocation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .allocation-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .allocation-card {
+      border-radius: 14px;
+      padding: 8px 9px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.78rem;
+    }
+
+    .allocation-label {
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .allocation-amount {
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+
+    .allocation-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .footnote {
+      margin-top: 10px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 6px;
+      font-size: 0.7rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    footer a {
+      color: #bae6fd;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="app-shell">
+      <header>
+        <div class="brand">
+          <div class="brand-icon">
+            <div class="brand-icon-inner">RP</div>
+          </div>
+          <div class="brand-text">
+            <h1>
+              RevenuePilot AI™
+              <span class="pilot-badge">Business cockpit</span>
+            </h1>
+            <p>
+              Smart Revenue Distribution &amp; Cash Foresight for small businesses.
+              Not an accounting system – your AI co-pilot for receivables, runway,
+              and revenue moves.
+            </p>
+          </div>
+        </div>
+        <div>
+          <div class="hero-pill">
+            <span class="dot"></span>
+            <span>Projection:</span>
+            <strong id="heroProjectionLabel">Waiting for your numbers…</strong>
+          </div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <!-- LEFT: INPUTS -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">
+              Business Inputs
+              <span class="card-title-pill">Step 1</span>
+            </div>
+            <button type="button" class="btn-secondary btn-xs" id="resetAll">
+              Clear All
+            </button>
+          </div>
+          <p class="card-subtitle">
+            Start with rough, realistic numbers. You can refine later – this is a
+            decision aid, not a bookkeeping ledger.
+          </p>
+
+          <!-- Settings -->
+          <div class="grid-two" style="margin-top: 4px;">
+            <div>
+              <label for="startingBalance">Starting bank balance (USD)</label>
+              <input
+                id="startingBalance"
+                type="number"
+                min="0"
+                step="100"
+                placeholder="e.g. 12000"
+              />
+            </div>
+            <div>
+              <label for="safetyBuffer">Minimum safety buffer (USD)</label>
+              <input
+                id="safetyBuffer"
+                type="number"
+                min="0"
+                step="500"
+                placeholder="e.g. 5000"
+              />
+            </div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <!-- Receivables -->
+          <div class="card-header" style="margin-top: 2px;">
+            <div class="card-title">
+              Receivables Radar™
+              <span class="badge-chip">Upcoming invoices &amp; contracts</span>
+            </div>
+            <button type="button" class="btn-secondary btn-xs" id="addReceivableRow">
+              + Add receivable
+            </button>
+          </div>
+          <p class="card-subtitle">
+            List expected payments for the next 60–90 days. Use your best guess for
+            dates and confidence – RevenuePilot will stress-test the plan.
+          </p>
+
+          <div style="max-height: 180px; overflow-y: auto; border-radius: 14px; border: 1px solid rgba(31,41,55,0.9); background: rgba(15,23,42,0.85);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Client / Source</th>
+                  <th style="width: 90px;">Amount</th>
+                  <th style="width: 115px;">Expected date</th>
+                  <th style="width: 90px;">Confidence</th>
+                  <th style="width: 55px;">&nbsp;</th>
+                </tr>
+              </thead>
+              <tbody id="receivablesBody">
+                <!-- Rows added via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pill-row">
+            <div class="pill highlight">Tip: include retainers &amp; payment plans.</div>
+            <div class="pill">Mark risky clients as “Low” confidence.</div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <!-- Obligations -->
+          <div class="card-header">
+            <div class="card-title">
+              Obligations &amp; Fixed Costs
+              <span class="badge-chip">Payroll, rent, software, taxes</span>
+            </div>
+            <button type="button" class="btn-secondary btn-xs" id="addObligationRow">
+              + Add line
+            </button>
+          </div>
+          <p class="card-subtitle">
+            Capture the recurring and one-off expenses that must be covered in the
+            same 60–90 day window.
+          </p>
+
+          <div style="max-height: 180px; overflow-y: auto; border-radius: 14px; border: 1px solid rgba(31,41,55,0.95); background: rgba(15,23,42,0.9);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th style="width: 90px;">Amount</th>
+                  <th style="width: 115px;">Due / monthly</th>
+                  <th style="width: 110px;">Type</th>
+                  <th style="width: 55px;">&nbsp;</th>
+                </tr>
+              </thead>
+              <tbody id="obligationsBody">
+                <!-- Rows via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pill-row">
+            <div class="pill">Payroll</div>
+            <div class="pill">Office / rent</div>
+            <div class="pill">Loans &amp; credit cards</div>
+            <div class="pill">Taxes</div>
+            <div class="pill">Software stack</div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <!-- Offers & Leads -->
+          <div class="card-header">
+            <div class="card-title">
+              Offers &amp; Lead Sources
+              <span class="badge-chip">Where your revenue actually comes from</span>
+            </div>
+          </div>
+          <p class="card-subtitle">
+            This doesn’t have to be perfect. Roughly describe your key offers,
+            prices, and lead sources so RevenuePilot can suggest smarter focus.
+          </p>
+
+          <div class="grid-two">
+            <div>
+              <label for="offersSummary">Top 3 services / products</label>
+              <textarea
+                id="offersSummary"
+                placeholder="- Website builds (avg $3,000, 60% revenue)
+- Monthly retainers (avg $750, 30% revenue)
+- Strategy sessions (avg $400, 10% revenue)"
+              ></textarea>
+            </div>
+            <div>
+              <label for="leadSources">
+                Lead sources &amp; what’s working
+              </label>
+              <textarea
+                id="leadSources"
+                placeholder="- Referrals: strong, high close rate
+- LinkedIn: some leads, not consistent
+- Google/SEO: a few inbound per month"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="chip-row">
+            <div class="chip good">Highlight what already brings best clients.</div>
+            <div class="chip">Note any offers you’d like to grow.</div>
+          </div>
+        </section>
+
+        <!-- RIGHT: OUTPUTS -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">
+              RevenuePilot Analysis
+              <span class="card-title-pill">Step 2</span>
+            </div>
+            <button type="button" class="btn" id="runAnalysis">
+              Run RevenuePilot
+              <span>⟶</span>
+            </button>
+          </div>
+          <p class="card-subtitle">
+            Hit “Run RevenuePilot” after entering your numbers. This front-end
+            version uses simple logic to approximate your risk profile and
+            allocation plan – you can later wire it to your OpenAI / NOFA backend
+            for deeper AI recommendations.
+          </p>
+
+          <!-- High-level stats -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-label">Receivables (next 90 days)</div>
+              <div class="stat-value" id="statReceivables">$0</div>
+              <div class="stat-pill">
+                <span class="status-dot status-thin"></span>
+                <span id="statReceivablesNote">Awaiting entries…</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Obligations (same window)</div>
+              <div class="stat-value" id="statObligations">$0</div>
+              <div class="stat-pill">
+                <span class="status-dot status-thin"></span>
+                <span id="statObligationsNote">Enter payroll, rent, etc.</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Projected end balance</div>
+              <div class="stat-value" id="statEndBalance">$0</div>
+              <div class="stat-pill" id="statusPill">
+                <span class="status-dot status-thin" id="statusDot"></span>
+                <span id="statusLabel">Unknown</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div style="margin-top: 8px;">
+            <div class="card-title" style="font-size: 0.85rem; margin-bottom: 2px;">
+              Snapshot Summary
+            </div>
+            <p class="summary-text" id="snapshotSummary">
+              Once you run the analysis, RevenuePilot AI™ will summarize your
+              position: how comfortably your receivables cover upcoming obligations,
+              how thin your runway is, and whether you’re one client mishap away
+              from trouble.
+            </p>
+          </div>
+
+          <hr class="section-divider" />
+
+          <!-- Allocation Plan -->
+          <div>
+            <div class="card-header" style="margin-bottom: 4px;">
+              <div class="card-title">
+                Smart Revenue Distribution Plan
+                <span class="badge-chip">How to use incoming cash</span>
+              </div>
+            </div>
+            <p class="card-subtitle">
+              Based on your receivables and obligations, RevenuePilot suggests a
+              high-level allocation for the next inflow batch. Adjust the
+              percentages later in your full product.
+            </p>
+
+            <div class="allocation-grid">
+              <div class="allocation-card">
+                <div class="allocation-label">1. Essentials</div>
+                <div class="allocation-amount" id="allocEssentials">$0</div>
+                <div class="allocation-note">
+                  Payroll, rent, taxes – non-negotiables that keep the lights on.
+                </div>
+              </div>
+              <div class="allocation-card">
+                <div class="allocation-label">2. Debt &amp; cleanup</div>
+                <div class="allocation-amount" id="allocDebt">$0</div>
+                <div class="allocation-note">
+                  High-interest loans &amp; cards, or overdue bills creating drag.
+                </div>
+              </div>
+              <div class="allocation-card">
+                <div class="allocation-label">3. Reserves</div>
+                <div class="allocation-amount" id="allocReserves">$0</div>
+                <div class="allocation-note">
+                  Buffer to avoid future cash squeezes and unpredictable shortfalls.
+                </div>
+              </div>
+              <div class="allocation-card">
+                <div class="allocation-label">4. Growth budget</div>
+                <div class="allocation-amount" id="allocGrowth">$0</div>
+                <div class="allocation-note">
+                  Marketing, sales, or capacity-building budget for your best
+                  offers.
+                </div>
+              </div>
+            </div>
+
+            <p class="summary-text" id="allocationSummary" style="margin-top: 8px;">
+              Run the analysis to see a suggested split of your projected
+              receivables into essentials, cleanup, reserves, and growth.
+            </p>
+          </div>
+
+          <hr class="section-divider" />
+
+          <!-- Actions & Offer Insights -->
+          <div>
+            <div class="card-header" style="margin-bottom: 4px;">
+              <div class="card-title">
+                Top 3 RevenuePilot Actions
+                <span class="badge-chip">Moves for the next 30 days</span>
+              </div>
+            </div>
+            <ol class="actions-list" id="actionsList">
+              <li>
+                Enter your receivables and must-pay obligations, then run
+                RevenuePilot at least once per week to see how your risk shifts.
+              </li>
+              <li>
+                Add your main offers &amp; lead sources so the future AI backend can
+                recommend marketing moves, not just cash math.
+              </li>
+              <li>
+                Use these insights in your conversations with your bookkeeper,
+                advisor, or team – this is a cockpit, not a replacement for
+                professionals.
+              </li>
+            </ol>
+          </div>
+
+          <div class="footnote">
+            Disclaimer: This prototype is for planning and education. It is not
+            accounting, tax, or legal advice. Always verify assumptions with a
+            qualified professional before making major financial decisions.
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        RevenuePilot AI™ is part of the NOFA AI Factory™ ecosystem. Book a
+        consultation to explore custom automations and deeper AI integrations:
+        <a href="http://calendly.com/farhad-nofa" target="_blank" rel="noopener"
+          >Schedule here</a
+        >.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Utility helpers ----------
+    function fmtCurrency(value) {
+      const num = Number(value) || 0;
+      return "$" + num.toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function safeNumber(value) {
+      const n = Number(value);
+      return isNaN(n) ? 0 : n;
+    }
+
+    // ---------- Dynamic row handling ----------
+    const receivablesBody = document.getElementById("receivablesBody");
+    const obligationsBody = document.getElementById("obligationsBody");
+
+    function createReceivableRow(name = "", amount = "", date = "", confidence = "High") {
+      const tr = document.createElement("tr");
+      tr.className = "row-input";
+
+      tr.innerHTML = `
+        <td><input type="text" placeholder="Client or project" value="${name}"></td>
+        <td><input type="number" min="0" step="50" placeholder="2500" value="${amount}"></td>
+        <td><input type="date" value="${date}"></td>
+        <td>
+          <select>
+            <option value="High"${confidence === "High" ? " selected" : ""}>High</option>
+            <option value="Medium"${confidence === "Medium" ? " selected" : ""}>Medium</option>
+            <option value="Low"${confidence === "Low" ? " selected" : ""}>Low</option>
+          </select>
+        </td>
+        <td>
+          <button type="button" class="btn-secondary btn-xs btn-row-delete">✕</button>
+        </td>
+      `;
+
+      receivablesBody.appendChild(tr);
+    }
+
+    function createObligationRow(category = "", amount = "", when = "", type = "Recurring") {
+      const tr = document.createElement("tr");
+      tr.className = "row-input";
+
+      tr.innerHTML = `
+        <td><input type="text" placeholder="Payroll, rent, ads…" value="${category}"></td>
+        <td><input type="number" min="0" step="50" placeholder="2000" value="${amount}"></td>
+        <td><input type="text" placeholder="Monthly / 15th / Q1 tax" value="${when}"></td>
+        <td>
+          <select>
+            <option value="Recurring"${type === "Recurring" ? " selected" : ""}>Recurring</option>
+            <option value="One-Off"${type === "One-Off" ? " selected" : ""}>One-off</option>
+          </select>
+        </td>
+        <td>
+          <button type="button" class="btn-secondary btn-xs btn-row-delete">✕</button>
+        </td>
+      `;
+
+      obligationsBody.appendChild(tr);
+    }
+
+    document.getElementById("addReceivableRow").addEventListener("click", () => {
+      createReceivableRow();
+    });
+
+    document.getElementById("addObligationRow").addEventListener("click", () => {
+      createObligationRow();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (e.target.classList.contains("btn-row-delete")) {
+        const tr = e.target.closest("tr");
+        if (tr) tr.remove();
+      }
+    });
+
+    // Seed with a couple of sample rows to guide the user
+    createReceivableRow("Retainer client A", "3500", "", "High");
+    createReceivableRow("Project B phase 2", "4800", "", "Medium");
+    createObligationRow("Payroll", "6000", "Bi-weekly", "Recurring");
+    createObligationRow("Office rent", "2200", "Monthly", "Recurring");
+
+    // ---------- Analysis logic ----------
+    const startingBalanceEl = document.getElementById("startingBalance");
+    const safetyBufferEl = document.getElementById("safetyBuffer");
+    const offersSummaryEl = document.getElementById("offersSummary");
+    const leadSourcesEl = document.getElementById("leadSources");
+
+    const statReceivablesEl = document.getElementById("statReceivables");
+    const statReceivablesNoteEl = document.getElementById("statReceivablesNote");
+    const statObligationsEl = document.getElementById("statObligations");
+    const statObligationsNoteEl = document.getElementById("statObligationsNote");
+    const statEndBalanceEl = document.getElementById("statEndBalance");
+    const statusPillEl = document.getElementById("statusPill");
+    const statusDotEl = document.getElementById("statusDot");
+    const statusLabelEl = document.getElementById("statusLabel");
+    const heroProjectionLabelEl = document.getElementById("heroProjectionLabel");
+
+    const snapshotSummaryEl = document.getElementById("snapshotSummary");
+    const allocationSummaryEl = document.getElementById("allocationSummary");
+    const actionsListEl = document.getElementById("actionsList");
+
+    const allocEssentialsEl = document.getElementById("allocEssentials");
+    const allocDebtEl = document.getElementById("allocDebt");
+    const allocReservesEl = document.getElementById("allocReserves");
+    const allocGrowthEl = document.getElementById("allocGrowth");
+
+    function runAnalysis() {
+      const startingBalance = safeNumber(startingBalanceEl.value);
+      const safetyBuffer = safeNumber(safetyBufferEl.value) || 0;
+
+      // Receivables
+      let totalReceivables = 0;
+      let riskyReceivables = 0;
+      Array.from(receivablesBody.querySelectorAll("tr")).forEach((row) => {
+        const amount = safeNumber(row.children[1].querySelector("input").value);
+        const confidence = row.children[3].querySelector("select").value;
+        if (amount > 0) {
+          totalReceivables += amount;
+          if (confidence === "Low") riskyReceivables += amount;
+        }
+      });
+
+      // Obligations
+      let totalObligations = 0;
+      let recurringObligations = 0;
+      Array.from(obligationsBody.querySelectorAll("tr")).forEach((row) => {
+        const amount = safeNumber(row.children[1].querySelector("input").value);
+        const type = row.children[3].querySelector("select").value;
+        if (amount > 0) {
+          totalObligations += amount;
+          if (type === "Recurring") recurringObligations += amount;
+        }
+      });
+
+      const projectedEndBalance = startingBalance + totalReceivables - totalObligations;
+
+      // Update stats
+      statReceivablesEl.textContent = fmtCurrency(totalReceivables);
+      statObligationsEl.textContent = fmtCurrency(totalObligations);
+      statEndBalanceEl.textContent = fmtCurrency(projectedEndBalance);
+
+      // Notes
+      if (totalReceivables === 0) {
+        statReceivablesNoteEl.textContent = "No receivables added yet.";
+      } else if (riskyReceivables / totalReceivables > 0.4) {
+        statReceivablesNoteEl.textContent =
+          "High dependency on low-confidence invoices – consider deposits or new offers.";
+      } else {
+        statReceivablesNoteEl.textContent =
+          "Receivables look healthy – next step is how you allocate them.";
+      }
+
+      if (totalObligations === 0) {
+        statObligationsNoteEl.textContent = "Add payroll, rent, loans, and taxes.";
+      } else if (recurringObligations / totalObligations > 0.7) {
+        statObligationsNoteEl.textContent =
+          "Most obligations are recurring – improving revenue stability will help a lot.";
+      } else {
+        statObligationsNoteEl.textContent =
+          "Mix of recurring and one-off costs – good candidate for an allocation plan.";
+      }
+
+      // Status classification
+      let status = "unknown";
+      if (totalReceivables === 0 && totalObligations === 0) {
+        status = "unknown";
+      } else if (projectedEndBalance < 0) {
+        status = "risk";
+      } else if (projectedEndBalance >= 0 && projectedEndBalance < safetyBuffer) {
+        status = "thin";
+      } else if (projectedEndBalance >= safetyBuffer) {
+        status = "safe";
+      }
+
+      // Apply status visuals
+      statusPillEl.classList.remove("status-safe", "status-risk", "status-thin");
+      statusDotEl.classList.remove("status-safe", "status-risk", "status-thin");
+
+      if (status === "risk") {
+        statusDotEl.classList.add("status-risk");
+        statusLabelEl.textContent = "Projected shortfall – urgent to adjust.";
+        heroProjectionLabelEl.textContent = "Risk of cash squeeze – redesign allocation.";
+      } else if (status === "thin") {
+        statusDotEl.classList.add("status-thin");
+        statusLabelEl.textContent = "Technically positive, but too thin.";
+        heroProjectionLabelEl.textContent = "Thin runway – one late client could hurt.";
+      } else if (status === "safe") {
+        statusDotEl.classList.add("status-safe");
+        statusLabelEl.textContent = "Comfortably above safety buffer.";
+        heroProjectionLabelEl.textContent = "Healthy runway – time to invest strategically.";
+      } else {
+        statusDotEl.classList.add("status-thin");
+        statusLabelEl.textContent = "Enter data to see your runway.";
+        heroProjectionLabelEl.textContent = "Waiting for your numbers…";
+      }
+
+      // Summary narrative
+      const offersText = (offersSummaryEl.value || "").trim();
+      const leadsText = (leadSourcesEl.value || "").trim();
+      const hasOffers = offersText.length > 0;
+      const hasLeads = leadsText.length > 0;
+
+      let summary = "";
+
+      if (status === "risk") {
+        summary +=
+          "RevenuePilot flags a projected shortfall: even after your receivables hit, your obligations push you below zero. ";
+        if (riskyReceivables > 0) {
+          summary +=
+            "A big part of your receivables are low-confidence, which sharply raises risk if those clients pay late or default. ";
+        }
+        summary +=
+          "You’ll need to combine allocation changes (delaying non-essential spend, tightening costs) with at least one short-term revenue move.";
+      } else if (status === "thin") {
+        summary +=
+          "You remain technically above water, but your runway is thin relative to the safety buffer you set. ";
+        summary +=
+          "One delayed invoice, surprise expense, or lost client could erase your margin. ";
+        summary +=
+          "This is the moment to protect your reserves and push one or two higher-margin offers rather than adding new expenses.";
+      } else if (status === "safe") {
+        summary +=
+          "Your projected end balance sits above your safety buffer – great. ";
+        summary +=
+          "That means you can devote a controlled slice of incoming revenue to growth without putting essentials at risk. ";
+        if (recurringObligations > 0 && recurringObligations / totalObligations > 0.5) {
+          summary +=
+            "Because a large share of your costs are recurring, focusing on stable, recurring revenue offers will compound this stability.";
+        }
+      } else {
+        summary =
+          "Once you enter a realistic starting balance, your key receivables, and must-pay obligations, RevenuePilot will estimate your end balance and classify your runway as safe, thin, or at risk. Use that as your cockpit, not a final answer.";
+      }
+
+      if (hasOffers || hasLeads) {
+        summary += " ";
+        summary +=
+          "Your notes on offers and lead sources will help the future AI backend suggest specific campaigns and packaging changes, not just cash math.";
+      }
+
+      snapshotSummaryEl.innerHTML = summary;
+
+      // Allocation logic (simple heuristic)
+      const receivablesForAllocation = totalReceivables;
+
+      if (receivablesForAllocation <= 0) {
+        allocEssentialsEl.textContent = "$0";
+        allocDebtEl.textContent = "$0";
+        allocReservesEl.textContent = "$0";
+        allocGrowthEl.textContent = "$0";
+        allocationSummaryEl.textContent =
+          "Add some receivables to see how RevenuePilot would split your next inflow between essentials, cleanup, reserves, and growth.";
+      } else {
+        let essentialsPct = 0.45;
+        let debtPct = 0.15;
+        let reservesPct = 0.2;
+        let growthPct = 0.2;
+
+        if (status === "risk") {
+          essentialsPct = 0.55;
+          debtPct = 0.2;
+          reservesPct = 0.2;
+          growthPct = 0.05;
+        } else if (status === "thin") {
+          essentialsPct = 0.5;
+          debtPct = 0.2;
+          reservesPct = 0.2;
+          growthPct = 0.1;
+        } else if (status === "safe") {
+          essentialsPct = 0.4;
+          debtPct = 0.15;
+          reservesPct = 0.2;
+          growthPct = 0.25;
+        }
+
+        const essentials = Math.round(receivablesForAllocation * essentialsPct);
+        const debt = Math.round(receivablesForAllocation * debtPct);
+        const reserves = Math.round(receivablesForAllocation * reservesPct);
+        const growth = Math.round(receivablesForAllocation * growthPct);
+
+        allocEssentialsEl.textContent = fmtCurrency(essentials);
+        allocDebtEl.textContent = fmtCurrency(debt);
+        allocReservesEl.textContent = fmtCurrency(reserves);
+        allocGrowthEl.textContent = fmtCurrency(growth);
+
+        allocationSummaryEl.innerHTML =
+          "This simple model suggests allocating about <span class='em'>" +
+          Math.round(essentialsPct * 100) +
+          "%</span> of upcoming receivables to essentials, <span class='em'>" +
+          Math.round(debtPct * 100) +
+          "%</span> to debt/cleanup, <span class='em'>" +
+          Math.round(reservesPct * 100) +
+          "%</span> to reserves, and <span class='em'>" +
+          Math.round(growthPct * 100) +
+          "%</span> to growth. In your full product, you can replace this logic with deeper AI-driven recommendations.";
+      }
+
+      // Actions list
+      const actions = [];
+      if (status === "risk") {
+        actions.push(
+          "Freeze any non-essential new spend for the next 30 days and renegotiate dates with at least one major vendor or lender."
+        );
+        if (hasOffers) {
+          actions.push(
+            "Design a fast-to-deliver, high-margin offer from your existing services (e.g., VIP day, audit, or intensive) and push it to warm leads first."
+          );
+        } else {
+          actions.push(
+            "Clarify a single high-margin offer you can promote quickly (e.g., premium version of your core service) and write it into your offers section."
+          );
+        }
+        if (hasLeads) {
+          actions.push(
+            "Run a reactivation campaign to past clients or warm contacts using your existing lead sources – one or two closed deals could remove the shortfall entirely."
+          );
+        } else {
+          actions.push(
+            "List your main organic lead channels and commit to one focused 7-day outreach sprint instead of spreading yourself thin everywhere."
+          );
+        }
+      } else if (status === "thin") {
+        actions.push(
+          "Protect your safety buffer by trimming or pausing lower-ROI expenses for the next cycle (subscriptions, non-critical tools, underused services)."
+        );
+        actions.push(
+          "Convert one-off work into recurring revenue by adding maintenance or advisory retainers to the tail end of projects."
+        );
+        actions.push(
+          "Make at least one offer that brings in cash before heavy delivery (e.g., deposits, early-bird pricing, or paid strategy sessions)."
+        );
+      } else if (status === "safe") {
+        actions.push(
+          "Decide what percentage of excess above your safety buffer will always go to reserves so you keep compounding your stability."
+        );
+        if (hasOffers) {
+          actions.push(
+            "Identify the most profitable offer from your list and design one focused campaign just around that offer for the next 30 days."
+          );
+        } else {
+          actions.push(
+            "Write down your top two offers with price and ideal client – clarity here makes your future AI campaigns far stronger."
+          );
+        }
+        actions.push(
+          "Use your growth budget to buy back time: hire help for low-value tasks so you can focus more on sales and high-impact work."
+        );
+      } else {
+        actions.push(
+          "Enter at least your starting balance, 2–3 receivables, and your biggest 3 expenses so RevenuePilot has something real to analyze."
+        );
+        actions.push(
+          "Use this as your cockpit before you hire a CFO – run it weekly, compare projections to reality, and adjust your assumptions over time."
+        );
+        actions.push(
+          "When you connect this front-end to an AI backend, feed it your actual invoices, bank data exports, and marketing channels for deeper insights."
+        );
+      }
+
+      actionsListEl.innerHTML = "";
+      actions.forEach((text) => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        actionsListEl.appendChild(li);
+      });
+    }
+
+    document.getElementById("runAnalysis").addEventListener("click", runAnalysis);
+
+    // Reset
+    document.getElementById("resetAll").addEventListener("click", () => {
+      startingBalanceEl.value = "";
+      safetyBufferEl.value = "";
+      offersSummaryEl.value = "";
+      leadSourcesEl.value = "";
+      receivablesBody.innerHTML = "";
+      obligationsBody.innerHTML = "";
+      createReceivableRow();
+      createObligationRow();
+
+      statReceivablesEl.textContent = "$0";
+      statObligationsEl.textContent = "$0";
+      statEndBalanceEl.textContent = "$0";
+      statReceivablesNoteEl.textContent = "Awaiting entries…";
+      statObligationsNoteEl.textContent = "Enter payroll, rent, etc.";
+      statusDotEl.className = "status-dot status-thin";
+      statusLabelEl.textContent = "Enter data to see your runway.";
+      heroProjectionLabelEl.textContent = "Waiting for your numbers…";
+
+      snapshotSummaryEl.textContent =
+        "Once you run the analysis, RevenuePilot AI™ will summarize your position: how comfortably your receivables cover upcoming obligations, how thin your runway is, and whether you’re one client mishap away from trouble.";
+      allocationSummaryEl.textContent =
+        "Add some receivables to see how RevenuePilot would split your next inflow between essentials, cleanup, reserves, and growth.";
+      allocEssentialsEl.textContent = "$0";
+      allocDebtEl.textContent = "$0";
+      allocReservesEl.textContent = "$0";
+      allocGrowthEl.textContent = "$0";
+
+      actionsListEl.innerHTML = `
+        <li>Enter your receivables and must-pay obligations, then run RevenuePilot at least once per week to see how your risk shifts.</li>
+        <li>Add your main offers &amp; lead sources so the future AI backend can recommend marketing moves, not just cash math.</li>
+        <li>Use these insights in your conversations with your bookkeeper, advisor, or team – this is a cockpit, not a replacement for professionals.</li>
+      `;
+    });
+  </script>
+</body>
+</html>
